@@ -11,43 +11,86 @@
 		<para>These are the system requirements of DataCleaner:</para>
 		<orderedlist>
 			<listitem>
-				A computer (with a graphical display, except if run in command-line
-				mode).
+				<para>
+					A computer with a graphical display (except if you run jobs in
+					command-line mode, see <xref linkend="command_line_interface" />
+					).
+				</para>
 			</listitem>
 			<listitem>
-				A
-				<link xl:href="http://www.java.com">Java Runtime Environment</link>
-				(JRE), version 7 or higher.
+				<para>
+					A Java runtime, version 21 or higher. Both OpenJDK and Oracle
+					JDK builds work. The launcher scripts verify the Java version at
+					startup and refuse to start if it is too old.
+				</para>
 			</listitem>
 			<listitem>
-				A DataCleaner software license file for professional editions. If you've requested a free
-				trial or purchased DataCleaner online, this file will have been sent
-				to your email address.
+				<para>
+					At least 1 GB of available memory for the application (see the
+					heap memory note below to increase this).
+				</para>
 			</listitem>
 		</orderedlist>
 
 		<para>
-			Start the installation procedure using the installer program.
-			The
-			installer program is an executable JAR file, which is executable
-			on
-			most systems if you simply double-click it.
+			DataCleaner community edition is distributed as a ZIP archive. There
+			is no installer: download the archive from the
+			<link xl:href="https://datacleaner.github.io/downloads">downloads page</link>
+			and unpack it in a directory of your choice.
 		</para>
 
-		<tip>
-			<para>If the installer does not launch when you double-click it,
-				open
-				a command prompt and enter:
+		<para>The unpacked directory contains:</para>
+		<itemizedlist>
+			<listitem>
+				<para>
+					<literal>datacleaner.sh</literal> and
+					<literal>datacleaner.cmd</literal> - the launcher scripts for
+					Linux/macOS and Windows respectively.
+				</para>
+			</listitem>
+			<listitem>
+				<para>
+					<literal>DataCleaner.jar</literal> - the application itself.
+				</para>
+			</listitem>
+			<listitem>
+				<para>
+					<literal>lib</literal> - the libraries that DataCleaner depends
+					on, including the bundled database drivers.
+				</para>
+			</listitem>
+			<listitem>
+				<para>
+					<literal>datacleaner-home</literal> - the DataCleaner home
+					directory, containing the configuration file
+					(<literal>conf.xml</literal>) as well as the
+					<literal>datastores</literal> and <literal>jobs</literal>
+					subdirectories.
+				</para>
+			</listitem>
+		</itemizedlist>
+
+		<para>To start DataCleaner, run the launcher script for your platform:</para>
+		<programlisting>./datacleaner.sh</programlisting>
+		<para>on Linux and Mac OS, or double-click <literal>datacleaner.cmd</literal>
+			on Windows. The launcher sets the
+			<literal>DATACLEANER_HOME</literal> environment variable to the
+			directory it resides in, so DataCleaner finds its configuration and
+			its libraries regardless of the directory you start it from.
+		</para>
+
+		<note>
+			<para>
+				If the launcher reports that no Java runtime was found, install a
+				Java 21 runtime and make sure that <literal>java</literal> is on
+				your <literal>PATH</literal>. You can verify this by running
+				<literal>java -version</literal> in a terminal.
 			</para>
-			<blockquote>
-				java -jar DataCleaner-[edition]-[version]-install.jar
-			</blockquote>
-		</tip>
+		</note>
 
 		<para>Troubleshooting</para>
-		<para>Usually the installation procedure is trivial and
-			self-explanatory. But in case something is not working as expected,
-			please check the following points:
+		<para>Usually starting DataCleaner is trivial. But in case something is
+			not working as expected, please check the following points:
 		</para>
 
 		<orderedlist>
@@ -55,73 +98,27 @@
 				<para>
 					On Windows systems, if you do not have
 					<emphasis>Administrative privileges</emphasis>
-					on the machine, we encourage you to install DataCleaner in your
-					user's directory instead of in 'Program Files'.
+					on the machine, unpack DataCleaner in your user's directory
+					rather than in 'Program Files'.
 				</para>
 			</listitem>
 			<listitem>
 				<para>
-					On some Windows systems you can get a warning '
-					<emphasis>There is no script engine for file extension '.js'
-					</emphasis>
-					'. This happens when .js files (JavaScript) files are associated
-					with an editor instead of Windows' built-in scripting engine. To
-					resolve this issue, please refer to these help links:
-				</para>
-				<orderedlist>
-					<listitem>
-						<para>
-							<link
-								xl:href="http://answers.microsoft.com/en-us/windows/forum/windows_7-system/fix-there-is-no-script-engine-for-file-extension/95d58867-3f31-45e3-aeaf-32ecea4d33c1">answers.microsoft.com</link>
-							, which address the issue and recommends...
-						</para>
-					</listitem>
-					<listitem>
-						<para>
-							<link
-								xl:href="http://www.winhelponline.com/articles/230/1/Error-There-is-no-script-engine-for-file-extension-when-running-js-files.html">winhelponline.com</link>
-							, which has a fix for the issue
-						</para>
-					</listitem>
-				</orderedlist>
-			</listitem>
-			<listitem>
-				<para>If you have issues with locating or selecting the software
-					license file, you can skip the step in the installer by copying the
-					license file manually to this folder: '~/.datacleaner' (where ~ is
-					your User's home folder). Note that on Windows machines it is
-					prohibited by Windows explorer to create directories starting with
-					dot (.), but it can be done using the command prompt:
-				</para>
-				<blockquote>
-					mkdir .datacleaner
-				</blockquote>
-			</listitem>
-			<listitem>
-				<para>
-					If you have problems with running out of heap memory, you can adjust
-					the amount of memory allocated in the file 'DataCleaner.l4j', alternatively
-					the file 'DataCleaner-console.l4j' if you are running from console.
-				</para>
-
-				<para>
-					In order to increase Java heap memory you can use the following
-					parameters:
-					<itemizedlist>
-						<listitem>
-							<code>-Xms</code> - set the minimum heap size
-						</listitem>
-						<listitem>
-							<code>-Xmx</code> - set the maximum heap size
-						</listitem>
-					</itemizedlist>
+					If you have problems with running out of heap memory, adjust the
+					maximum heap size in the launcher script: in
+					<literal>datacleaner.sh</literal> and
+					<literal>datacleaner.cmd</literal> the value
+					<literal>-Xmx1024m</literal> sets the maximum heap size in
+					megabytes. Change it to a higher value, for example
+					<literal>-Xmx4g</literal> for a maximum heap size of 4 GB.
 				</para>
 				<para>
-					Eg. <code>-Xmx4g</code> to set the maximum size of the heap to 4 GB.
+					Note that any value set in the <literal>JAVA_OPTS</literal>
+					environment variable is placed before the heap setting in the
+					launcher script, so a <literal>-Xmx</literal> value in
+					<literal>JAVA_OPTS</literal> is overridden by the script.
 				</para>
 			</listitem>
-
-
 		</orderedlist>
 
 	</section>

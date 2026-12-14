@@ -48,7 +48,7 @@
 		<para>
 			The configuration for DataCleaner is represented in the class
 			<emphasis>DataCleanerConfiguration</emphasis>
-			(previously 'AnalyzerBeansConfiguration').
+			(previously 'DataCleanerConfiguration').
 			You need a
 			DataCleanerConfiguration as a prerequisite for most of
 			the coming
@@ -273,7 +273,7 @@
 							components of a specific type, e.g.:
 						</para>
 						<programlisting>
-							&gt;&#160;DataCleaner-console.exe&#160;-list&#160;ANALYZERS
+							&gt;&#160;./datacleaner.sh&#160;-list&#160;ANALYZERS
 							...
 							name:&#160;Insert&#160;into&#160;table
 							&#160;-&#160;Consumes&#160;2&#160;named&#160;inputs

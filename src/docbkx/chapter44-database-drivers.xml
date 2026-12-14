@@ -10,60 +10,126 @@
 			<para>
 				DataCleaner ships with a set of standard database drivers,
 				enabling you to connect to common databases such as PostgreSQL,
-				MySQL, Microsoft SQL Server or Oracle.
-			</para>
-			<para>It's also not uncommon to wish to install additional drivers
-				for other database brands. DataCleaner uses the JDBC standard for
-				managing database drivers and connection. In this chapter we cover
-				the process of installing additional database drivers.
+				MySQL, Microsoft SQL Server or Oracle. DataCleaner uses the JDBC
+				standard for managing database drivers and connections. In this
+				chapter we cover which drivers are included and how to use
+				additional drivers for other database brands.
 			</para>
 		</abstract>
 	</chapterinfo>
 
-	<section id="database_drivers_desktop">
-		<title>Installing Database drivers in DataCleaner desktop</title>
+	<section id="database_drivers_bundled">
+		<title>Bundled database drivers</title>
+		<para>
+			The following database drivers are bundled with DataCleaner and can
+			be used without any further installation:
+		</para>
+		<itemizedlist>
+			<listitem>
+				<para>MySQL and MariaDB</para>
+			</listitem>
+			<listitem>
+				<para>PostgreSQL</para>
+			</listitem>
+			<listitem>
+				<para>Microsoft SQL Server (the jTDS driver as well as the
+					official Microsoft driver)</para>
+			</listitem>
+			<listitem>
+				<para>Oracle</para>
+			</listitem>
+			<listitem>
+				<para>IBM DB2</para>
+			</listitem>
+			<listitem>
+				<para>Apache Hive</para>
+			</listitem>
+			<listitem>
+				<para>DuckDB (embedded, file based)</para>
+			</listitem>
+			<listitem>
+				<para>SQLite</para>
+			</listitem>
+			<listitem>
+				<para>HSQLDB / HyperSQL, H2, Apache Derby (client and
+					embedded), Firebird, Sybase, Teradata, Pervasive, Cubrid,
+					LucidDB, SAP DB and Ingres</para>
+			</listitem>
+		</itemizedlist>
+		<para>
+			The drivers that DataCleaner knows of are listed in the application
+			under <guimenu>Options</guimenu> &#8594;
+			<guimenuitem>Database drivers</guimenuitem>, which also shows
+			whether a driver is available in the current installation. When you
+			create a database datastore, DataCleaner proposes the matching
+			driver class and a JDBC URL template based on the database type you
+			select.
+		</para>
+	</section>
 
-		<para>Installing database drivers in DataCleaner desktop is done in
-			the application itself while it is running.
+	<section id="database_drivers_jdbc_url">
+		<title>JDBC URLs and driver classes</title>
+		<para>
+			A database datastore is configured with a driver class name and a
+			JDBC URL. For example, for PostgreSQL the driver class is
+			<literal>org.postgresql.Driver</literal> and the URL looks like
+			<literal>jdbc:postgresql://hostname:5432/database</literal>.
 		</para>
-		<para>First, go to the Options menu:</para>
-		<mediaobject>
-			<imageobject>
-				<imagedata fileref="database_drivers_desktop_menu.png"
-					format="PNG" scalefit="1" />
-			</imageobject>
-		</mediaobject>
-		<para>Then select the 'Database drivers' tab. In this tab you will see
-			a listing of your currently installed database drivers (that we know
-			of):
+		<para>
+			DuckDB is an embedded database stored in a single file, so it uses
+			a file path instead of a host name, for example
+			<literal>jdbc:duckdb:/path/to/database.duckdb</literal>. If you don't
+			know the driver class or URL format for your database, refer to your
+			database vendor's documentation on JDBC.
 		</para>
-		<mediaobject>
-			<imageobject>
-				<imagedata fileref="database_drivers_desktop_listing.png"
-					format="PNG" scalefit="1" />
-			</imageobject>
-		</mediaobject>
-		<para>If you click the 'Add database driver' button and then select
-			the 'Local JAR file(s)' option, you will see this dialog:
-		</para>
-		<mediaobject>
-			<imageobject>
-				<imagedata fileref="database_drivers_desktop_dialog.png"
-					format="PNG" scalefit="1" />
-			</imageobject>
-		</mediaobject>
-		<para>In this dialog, select driver class name and the files
-			containing the database driver. If you don't know what this is please
-			refer to your database vendor's documentation on JDBC database
-			drivers.
-		</para>
+	</section>
 
-		<para>In the example above we see the IBM
-			DB2 driver which involves
-			installing two files since the software
-			license also has to be
-			included.
+	<section id="database_drivers_additional">
+		<title>Using an additional database driver</title>
+		<para>
+			If your database brand is not covered by the bundled drivers, you
+			can add its JDBC driver yourself. Note that earlier versions of
+			DataCleaner let you add drivers inside the application, under
+			<guimenu>Options</guimenu> &#8594;
+			<guimenuitem>Database drivers</guimenuitem>. That dialog was removed
+			in DataCleaner 5.10, and drivers are now added to the installation
+			instead:
 		</para>
-
+		<orderedlist>
+			<listitem>
+				<para>
+					Copy the JDBC driver's JAR file (and any JAR files it
+					depends on) into the <literal>lib</literal> directory of your
+					DataCleaner installation, next to <literal>DataCleaner.jar</literal>.
+				</para>
+			</listitem>
+			<listitem>
+				<para>
+					Start DataCleaner with an explicit classpath so that the
+					<literal>lib</literal> directory is searched for JAR files,
+					instead of relying on the fixed list of JAR files in the
+					launcher. On Linux and Mac OS:
+				</para>
+				<programlisting>cd /path/to/DataCleaner
+java -cp "DataCleaner.jar:lib/*" org.datacleaner.Main</programlisting>
+				<para>On Windows, use a semicolon as separator:</para>
+				<programlisting>cd C:\path\to\DataCleaner
+java -cp "DataCleaner.jar;lib\*" org.datacleaner.Main</programlisting>
+			</listitem>
+			<listitem>
+				<para>
+					Enter the driver's class name and JDBC URL in the datastore
+					wizard. If the driver is loaded correctly, it appears in the
+					driver listing under <guimenu>Options</guimenu> &#8594;
+					<guimenuitem>Database drivers</guimenuitem>.
+				</para>
+			</listitem>
+		</orderedlist>
+		<para>
+			If your driver requires a license file, as is the case for some IBM
+			DB2 driver versions, place the license file next to the driver JAR
+			and refer to the database vendor's documentation for how the driver
+			locates it.
+		</para>
 	</section>
 </chapter>

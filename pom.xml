@@ -10,7 +10,7 @@
 	<groupId>org.eobjects.datacleaner</groupId>
 	<artifactId>DataCleaner-documentation</artifactId>
 	<name>DataCleaner documentation</name>
-	<version>5.7.0</version>
+	<version>5.10.2</version>
 	<packaging>pom</packaging>
 	
 	<scm>
