@@ -9,7 +9,7 @@
 		<releaseinfo><?eval ${project.version}?>
 		</releaseinfo>
 		<copyright>
-			<year>2008-2019</year>
+			<year>2008-2026</year>
 		</copyright>
 		<legalnotice>
 			<para>Copies of this document may be made for your own use and for
@@ -37,6 +37,7 @@
 		<xi:include href="chapter22-improve.xml" />
 		<xi:include href="chapter23-analyze.xml" />
 		<xi:include href="chapter24-write.xml" />
+		<xi:include href="chapter25-filters.xml" />
 	</part>
 
 	<part>
@@ -63,7 +64,6 @@
 			<title>Invoking DataCleaner jobs</title>
 		</partinfo>
 		<xi:include href="chapter71-command-line-interface.xml" />
-		<xi:include href="chapter72-hadoop-interface.xml" />
 	</part>
 	
 	<part>

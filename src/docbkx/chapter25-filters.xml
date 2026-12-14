@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns="http://www.oasis-open.org/docbook/4.5" xmlns:xl="http://www.w3.org/1999/xlink"
+	xsi:schemaLocation="http://www.oasis-open.org/docbook/4.5 http://www.oasis-open.org/docbook/xsd/4.5/docbook.xsd">
+
+	<title>Filter</title>
+
+	<chapterinfo>
+		<abstract>
+			<para>
+				Filters split the flow of a job into two or more branches: rows
+				that satisfy the filter's condition are passed on to the components
+				connected to the filter's <emphasis>valid</emphasis> outcome, while
+				the remaining rows are either discarded or passed on to components
+				connected to its <emphasis>invalid</emphasis> outcome.
+			</para>
+			<para>
+				Several filters can be placed as the first component of a flow.
+				When they are, DataCleaner optimizes the job by pushing the filter
+				condition down into the query that reads the source data, so that
+				fewer rows are read in the first place.
+			</para>
+		</abstract>
+	</chapterinfo>
+
+	<section id="filters_overview">
+		<title>Available filters</title>
+		<para>DataCleaner community edition includes these filters:</para>
+		<itemizedlist>
+			<listitem>
+				<para><emphasis>Equals</emphasis> - accept a white list of valid values.</para>
+			</listitem>
+			<listitem>
+				<para><emphasis>Compare</emphasis> - compare two values using an operator of your choice.</para>
+			</listitem>
+			<listitem>
+				<para><emphasis>Max rows</emphasis> - limit the number of rows that are passed on.</para>
+			</listitem>
+			<listitem>
+				<para><emphasis>Null check</emphasis> - exclude null values (and optionally empty strings).</para>
+			</listitem>
+			<listitem>
+				<para><emphasis>Single word</emphasis> - filter single word values out of multi word values.</para>
+			</listitem>
+			<listitem>
+				<para><emphasis>String contains filter</emphasis> - filter on the presence of specific substrings.</para>
+			</listitem>
+			<listitem>
+				<para><emphasis>String length range</emphasis> - filter rows based on the length of strings.</para>
+			</listitem>
+			<listitem>
+				<para><emphasis>String value range</emphasis> - filter out values outside a specified value range.</para>
+			</listitem>
+			<listitem>
+				<para><emphasis>Validate in dictionary</emphasis> - filter values based on their existence in a dictionary.</para>
+			</listitem>
+			<listitem>
+				<para><emphasis>Validate with string pattern</emphasis> - filter values that match or don't match string patterns.</para>
+			</listitem>
+			<listitem>
+				<para><emphasis>JavaScript filter</emphasis> - supply your own piece of JavaScript that decides whether a row is included.</para>
+			</listitem>
+		</itemizedlist>
+		<para>
+			The most commonly used filters are described in the following
+			sections. For the complete list, including the configuration options
+			of each filter, see the
+			<link xl:href="https://datacleaner.github.io/documentation">component reference</link>.
+		</para>
+	</section>
+
+	<section id="equals_filter">
+		<title>Equals</title>
+		<para>
+			The
+			<emphasis>Equals</emphasis>
+			filter provides a way to make a simple filtering condition based on a
+			white list / valid list of values. Simply enter a list of values that
+			you accept for a given column, and then you can map your flow to the
+			VALID outcome of the filter.
+		</para>
+		<para>Here's an example of an Equals filter configuration where valid
+			Gender values are being checked.
+		</para>
+		<mediaobject>
+			<imageobject>
+				<imagedata fileref="filter_reference_equals.jpg" format="JPG"
+					scalefit="1" />
+			</imageobject>
+		</mediaobject>
+		<para>Use the plus/minus buttons to grow or shrink the list of values
+			you want to accept.
+		</para>
+		<para>If placed as the first component in a flow, the Equals filter is
+			optimizable in a way where it will modify your originating query.
+			This means that it is also an appropriate filter to use if you just
+			want to sample the data used in your job.
+		</para>
+	</section>
+
+	<section id="max_rows_filter">
+		<title>Max rows</title>
+		<para>
+			The
+			<emphasis>Max rows</emphasis>
+			filter is used to limit the amount of records that
+			are passed further
+			on in the job's flow.
+		</para>
+		<para>If placed as the first component in a flow, the Max rows filter
+			is
+			optimizable in a way where it will modify your originating query.
+			This means that it is also an appropriate filter to use if you just
+			want to sample the data used in your job.
+		</para>
+	</section>
+
+	<section id="not_null_filter">
+		<title>Null check</title>
+		<para>
+			The
+			<emphasis>Null check</emphasis>
+			filter is a simple filter that can be used to exclude null values
+			from your flow. Additionally you can select whether or not you want
+			to accept empty strings ("") or not.
+		</para>
+		<para>If placed as the first component in a flow, the Null check filter
+			is
+			optimizable in a way where it will modify your originating query.
+			This means that it is also an appropriate filter to use if you just
+			want to sample the data used in your job.
+		</para>
+	</section>
+
+	<section id="compare_filter">
+		<title>Compare</title>
+		<para>
+			The
+			<emphasis>Compare</emphasis>
+			filter compares two values using an operator of your choice, such as
+			equal to, greater than, or less than. The values may come from two
+			columns, or from one column and a constant value, which makes it
+			suitable for filtering on thresholds and date limits.
+		</para>
+	</section>
+
+	<section id="string_contains_filter">
+		<title>String contains filter</title>
+		<para>
+			The
+			<emphasis>String contains filter</emphasis>
+			checks whether string values contain specific substrings, and can
+			include or exclude rows based on whether a substring is found.
+		</para>
+	</section>
+
+	<section id="string_value_range_filter">
+		<title>String value range</title>
+		<para>
+			The
+			<emphasis>String value range</emphasis>
+			filter excludes values that fall outside a specified value range,
+			for example all values alphabetically before "M".
+		</para>
+	</section>
+
+	<section id="validate_in_dictionary_filter">
+		<title>Validate in dictionary</title>
+		<para>
+			The
+			<emphasis>Validate in dictionary</emphasis>
+			filter checks values against a
+			<xref linkend="reference_data_dictionaries" /> and filters rows based on
+			whether their value is found in the dictionary.
+		</para>
+	</section>
+
+	<section id="validate_with_string_pattern_filter">
+		<title>Validate with string pattern</title>
+		<para>
+			The
+			<emphasis>Validate with string pattern</emphasis>
+			filter checks values against one or more
+			<xref linkend="reference_data_string_patterns" /> and filters rows based on
+			whether their value matches.
+		</para>
+	</section>
+
+	<section id="javascript_filter">
+		<title>JavaScript filter</title>
+		<para>
+			The
+			<emphasis>JavaScript filter</emphasis>
+			lets you supply your own piece of JavaScript which evaluates whether
+			rows should be included or excluded from processing. The JavaScript
+			variables and data types available are the same as for the
+			<xref linkend="javascript_transformer" />.
+		</para>
+	</section>
+</chapter>

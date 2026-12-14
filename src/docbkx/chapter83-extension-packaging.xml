@@ -94,9 +94,30 @@
 			&lt;/extension&gt;
 		</programlisting>
 		<para>The added value of this metadata is that DataCleaner can expose
-			this information to the user and also use it to manage updates of the
-			extension etc. The metadata file is however, completely optional.
+			this information (name, description, icon, author and version) to the
+			user. The metadata file is optional.
 		</para>
+
+		<section id="extensions_installing">
+			<title>Installing an extension</title>
+			<para>
+				Earlier versions of DataCleaner had an extension manager inside the
+				application, where extension JAR files could be added and updated.
+				That manager was removed in DataCleaner 5.10. Extensions are now
+				installed by placing the extension's JAR file in the
+				<literal>lib</literal> directory of the DataCleaner installation and
+				starting DataCleaner with an explicit classpath, so that all JAR
+				files in <literal>lib</literal> are loaded:
+			</para>
+			<programlisting>cd /path/to/DataCleaner
+java -cp "DataCleaner.jar:lib/*" org.datacleaner.Main</programlisting>
+			<para>
+				On Windows the classpath separator is a semicolon:
+				<literal>lib\*</literal>. Once the extension is loaded, its
+				components appear in the component menu of the job builder, in the
+				categories that the components declare.
+			</para>
+		</section>
 	</section>
 
 	<section id="extensions_component_icons">

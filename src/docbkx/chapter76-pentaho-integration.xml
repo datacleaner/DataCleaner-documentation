@@ -13,15 +13,28 @@
 				present an overview of the options available.
 			</para>
 		</abstract>
-	</chapterinfo>
+	
+	<note>
+		<para>
+			The Pentaho Data Integration plugin is a separate project,
+			<link xl:href="https://github.com/datacleaner/pdi-datacleaner">pdi-datacleaner</link>,
+			which is not part of the DataCleaner release. It has not been updated
+			for recent DataCleaner versions: the latest plugin release targets
+			DataCleaner 5.4.0, and it has not been verified against DataCleaner
+			5.10.x. If you need to integrate DataCleaner with Pentaho Data
+			Integration, prefer invoking a DataCleaner job from a PDI job step
+			using the command-line interface described in
+			<xref linkend="command_line_interface" />.
+		</para>
+	</note>
+</chapterinfo>
 
 	<section id="pentaho_configure_dc_installation">
 	<title>Configure DataCleaner in Pentaho Data Integration </title>
 		<para>
 			In order to use the plugin of DataCleaner in Pentaho, it is required to
-			have a local installation of DataCleaner. The DataCleaner
-			installation can be either a community or a professional
-			edition. The configuration can be set from "Tools". Moreover, after setting the DataCleaner configuration, from the same menu one can launch DataCleaner independent of context in Pentaho. 
+			have a local installation of DataCleaner community edition. The
+			configuration can be set from "Tools". Moreover, after setting the DataCleaner configuration, from the same menu one can launch DataCleaner independent of context in Pentaho. 
 		</para>
 		
 		<mediaobject>

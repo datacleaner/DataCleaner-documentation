@@ -17,35 +17,32 @@
 	
 	<section id="cli_executables">
 		<title>Executables</title>
-		<para>Depending on your distribution of DataCleaner, you will have one
-			of these CLI executables included:
+		<para>
+			The command-line interface is part of the desktop application and is
+			invoked by passing arguments to the launcher script that ships with
+			DataCleaner:
 		</para>
 		<orderedlist>
 			<listitem>
 				<para>
-					<emphasis>datacleaner-console.exe</emphasis>
-					, which is a Windows-only executable.
+					<emphasis>datacleaner.sh</emphasis>
+					, which is a script to start DataCleaner on Unix-like systems,
+					like Linux and Mac OS.
 				</para>
 			</listitem>
 			<listitem>
 				<para>
 					<emphasis>datacleaner.cmd</emphasis>
-					, which is a script to start DataCleaner in Windows.
-				</para>
-			</listitem>
-			<listitem>
-				<para>
-					<emphasis>datacleaner.sh</emphasis>
-					, which is a script to start DataCleaner in Unix-like systems, like
-					Linux and Mac OS.
-				</para>
-			</listitem>
-			<listitem>
-				<para>If you're running DataCleaner in Java Webstart mode, then
-					there is no Command-Line Interface!
+					, which is a script to start DataCleaner on Windows.
 				</para>
 			</listitem>
 		</orderedlist>
+		<para>
+			When you pass arguments to the launcher, DataCleaner runs in
+			command-line mode: it executes the job or the listing you asked for,
+			prints the result to standard output and exits, without opening a
+			window. When you pass no arguments, the desktop application starts.
+		</para>
 	</section>
 
 	<section id="cli_usage_scenarios">
@@ -81,19 +78,30 @@
 		</para>
 
 		<programlisting>
-			&gt;&#160;datacleaner-console.exe&#160;-usage
-			-conf&#160;(-configuration, --configuration-file) FILE
-			&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;:&#160;XML&#160;file&#160;describing&#160;the&#160;configuration&#160;of&#160;DataCleaner
+			&gt;&#160;./datacleaner.sh&#160;-usage
+			-conf&#160;(-configuration, --configuration-file) PATH
+			&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;:&#160;Path to an XML file describing the configuration of DataCleaner
 			-ds (-datastore, --datastore-name) VAL
-			&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;:&#160;Name&#160;of&#160;datastore&#160;when&#160;printing&#160;a&#160;list&#160;of&#160;schemas,&#160;tables&#160;or&#160;columns
-			-job (--job-file) FILE
-			&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;:&#160;An&#160;analysis&#160;job&#160;XML&#160;file&#160;to&#160;execute
-			-list&#160;[ANALYZERS&#160;|&#160;TRANSFORMERS&#160;|&#160;FILTERS&#160;|&#160;DATASTORES&#160;|&#160;SCHEMAS&#160;|&#160;TABLES&#160;|&#160;COLUMNS]
-			&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;:&#160;Used&#160;to&#160;print&#160;a&#160;list&#160;of&#160;various&#160;elements&#160;available&#160;in&#160;the&#160;configuration
+			&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;:&#160;Name of datastore when printing a list of schemas, tables or columns.
+			&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Overrides datastore used when used with -job
+			-job (--job-file) PATH
+			&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;:&#160;Path to an analysis job XML file to execute
+			-list [ANALYZERS | TRANSFORMERS | FILTERS | DATASTORES | SCHEMAS | TABLES | COLUMNS]
+			&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;:&#160;Used to print a list of various elements available in the configuration
+			-of (--output-file) PATH
+			&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;:&#160;Path to file in which to save the result of the job
+			-ot (--output-type) [TEXT | HTML | SERIALIZED]
+			&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;:&#160;How to represent the result of the job
+			-properties (--properties-file) PATH
+			&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;:&#160;Path to a custom properties file
 			-s (-schema, --schema-name) VAL
-			&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;:&#160;Name&#160;of&#160;schema&#160;when&#160;printing&#160;a&#160;list&#160;of&#160;tables&#160;or&#160;columns
+			&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;:&#160;Name of schema when printing a list of tables or columns
 			-t (-table, --table-name) VAL
-			&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;:&#160;Name&#160;of&#160;table&#160;when&#160;printing&#160;a&#160;list&#160;of&#160;columns
+			&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;:&#160;Name of table when printing a list of columns
+			-v (-var, --variable) VAL
+			&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;:&#160;Variable to set for the job execution, as key=value. May be repeated
+			-version (--version)
+			&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;:&#160;Print the version of DataCleaner
 		</programlisting>
 
 	</section>
@@ -104,7 +112,7 @@
 			example job "employees.analysis.xml":
 		</para>
 		<programlisting>
-			&gt;&#160;datacleaner-console.exe&#160;-job&#160;examples/employees.analysis.xml
+			&gt;&#160;./datacleaner.sh&#160;-job&#160;examples/employees.analysis.xml
 			SUCCESS!
 
 			...
@@ -151,7 +159,7 @@
         <para>You can override the datastore the job uses by passing the <emphasis>-ds</emphasis> argument when invoking the command-line interface: 
         </para>
         <programlisting>
-			&gt;&#160;datacleaner-console.exe&#160;-job&#160;examples/employees.analysis.xml&#160;-ds&#160;orderdb
+			&gt;&#160;./datacleaner.sh&#160;-job&#160;examples/employees.analysis.xml&#160;-ds&#160;orderdb
         </programlisting>
 	</section>
 
@@ -177,13 +185,13 @@
 		</para>
 
 		<programlisting>
-			&gt;&#160;datacleaner-console.exe&#160;-list&#160;datastores
+			&gt;&#160;./datacleaner.sh&#160;-list&#160;datastores
 			Datastores:
 			-----------
 			Country codes
 			orderdb
 
-			&gt;&#160;datacleaner-console.exe&#160;-list&#160;tables&#160;-ds&#160;orderdb
+			&gt;&#160;./datacleaner.sh&#160;-list&#160;tables&#160;-ds&#160;orderdb
 			Tables:
 			-------
 			CUSTOMERS
@@ -200,7 +208,7 @@
 			QUADRANT_ACTUALS
 			TRIAL_BALANCE
 
-			&gt;&#160;datacleaner-console.exe&#160;-list&#160;columns&#160;-ds&#160;orderdb&#160;-table&#160;employees
+			&gt;&#160;./datacleaner.sh&#160;-list&#160;columns&#160;-ds&#160;orderdb&#160;-table&#160;employees
 			Columns:
 			--------
 			EMPLOYEENUMBER
@@ -221,7 +229,7 @@
 		</para>
 
 		<programlisting>
-			&gt;&#160;datacleaner-console.exe&#160;-list&#160;analyzers
+			&gt;&#160;./datacleaner.sh&#160;-list&#160;analyzers
 
 			...
 
@@ -248,7 +256,7 @@
 
 			...
 
-			&gt;&#160;datacleaner-console.exe&#160;-list&#160;transformers
+			&gt;&#160;./datacleaner.sh&#160;-list&#160;transformers
 
 			...
 
@@ -338,7 +346,7 @@
 		</para>
 
 		<programlisting>
-			DataCleaner-console.exe&#160;-job&#160;my_job.analysis.xml&#160;-var&#160;filename=/output/my_file.csv&#160;-var&#160;separator=;
+			./datacleaner.sh&#160;-job&#160;my_job.analysis.xml&#160;-var&#160;filename=/output/my_file.csv&#160;-var&#160;separator=;
 		</programlisting>
 	</section>
 
@@ -371,7 +379,7 @@
 			uppercased. In the end it will look like "camelCase" strings, like
 			this:
 		</para>
-		<programlisting>DataCleaner-console.exe&#160;...&#160;-DdatastoreCatalog.myCsvFile.filename=anotherfile.csv
+		<programlisting>./datacleaner.sh&#160;...&#160;-DdatastoreCatalog.myCsvFile.filename=anotherfile.csv
 		</programlisting>
 		<para>This mechanism can be used for any configuration property within
 			the datastore catalog and reference data catalog.
